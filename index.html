@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Previsão do Tempo</title>
   <link rel="stylesheet" href="./assets/css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/weather-icons/2.0.12/css/weather-icons.min.css">
 </head>
 <body>
 
@@ -27,16 +28,22 @@
       </div>
 
       <div id="weather-result" class="result-container hidden">
+        <div class="weather-icon-container">
+          <i id="weather-icon" class="wi"></i>
+        </div>
         <div class="temperature">
           <span id="temp-value">--</span>°
         </div>
         <p id="city-name" class="city-label">--</p>
+        <p id="weather-desc" class="weather-desc">--</p>
+        <p id="current-date" class="date-label">--</p>
         <button id="home-btn" class="home-icon" aria-label="Voltar para a busca">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
             <polyline points="9 22 9 12 15 12 15 22"></polyline>
           </svg>
         </button>
+      </div>
       </div>
 
     </div>

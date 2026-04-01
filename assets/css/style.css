@@ -164,3 +164,37 @@ body {
 .suggestions-list li:hover {
   background-color: #f8fafc;
 }
+
+
+/* Estilos para as novas informações */
+.weather-icon-container {
+  font-size: 4rem;
+  color: var(--btn-bg);
+  margin-bottom: 5px;
+}
+
+.weather-desc {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 5px;
+  text-transform: capitalize;
+}
+
+.date-label {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin-bottom: 20px;
+}
+
+/* Modo Noturno Dinâmico */
+body.night-mode {
+  --bg-color: #1a202c; /* Fundo escuro */
+  --card-bg: #2d3748;
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --btn-bg: #475569;
+  --btn-hover: #334155;
+  --error-bg: #7f1d1d;
+  --error-text: #fca5a5;
+}
