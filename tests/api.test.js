@@ -1,11 +1,13 @@
-// =====================================================================
-// SIMULAÇÃO DA REGRA DE NEGÓCIO (Isolada do DOM para testes no Node.js)
-// =====================================================================
+/**
+ * Simulação isolada da regra de negócio para execução de testes unitários no Node.js.
+ * @param {string} cidade - O nome da cidade a ser buscada.
+ * @returns {Promise<Object>} Dados meteorológicos simulados.
+ * @throws {Error} Exceções mapeadas para os cenários de teste (timeout, formato inválido, etc).
+ */
 async function buscarClimaTeste(cidade) {
   if (!cidade) throw new Error("Entrada vazia");
 
   try {
-      // 1. Busca Geolocalização
       const geoResponse = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${cidade}&count=1`);
       
       if (geoResponse.status === 429) throw new Error("Excesso de requisições");
@@ -13,13 +15,11 @@ async function buscarClimaTeste(cidade) {
 
       const geoData = await geoResponse.json();
       
-      // Simula uma mudança inesperada de formato da API
       if (geoData.formato_invalido) throw new Error("Formato JSON inesperado");
       if (!geoData.results || geoData.results.length === 0) throw new Error("Cidade inexistente");
 
       const { latitude, longitude } = geoData.results[0];
 
-      // 2. Busca Clima
       const weatherResponse = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current_weather=true`);
       
       if (weatherResponse.status === 408) throw new Error("Timeout na conexão");
@@ -27,40 +27,28 @@ async function buscarClimaTeste(cidade) {
 
       return await weatherResponse.json();
   } catch (error) {
-      throw error; // Repassa o erro para o Jest capturar
+      throw error;
   }
 }
 
-// =====================================================================
-// SUÍTE DE TESTES COM JEST
-// =====================================================================
-
-// Sobrescreve a função fetch global com um Mock do Jest
 global.fetch = jest.fn();
 
 describe('Testes Unitários - App de Clima', () => {
-  
-  // Limpa o histórico do mock antes de cada teste para evitar interferências
   beforeEach(() => {
       fetch.mockClear();
   });
 
-  // --- 3.6 TESTES BÁSICOS ---
-
   test('1. Nome de cidade válido retorna dados meteorológicos', async () => {
-      // Mock 1: Retorno da Geolocalização
       fetch.mockResolvedValueOnce({
           ok: true,
           json: async () => ({ results: [{ latitude: -23.55, longitude: -46.63 }] })
       });
-      // Mock 2: Retorno do Clima
       fetch.mockResolvedValueOnce({
           ok: true,
           json: async () => ({ current_weather: { temperature: 25 } })
       });
 
       const dados = await buscarClimaTeste('São Paulo');
-      
       expect(dados.current_weather.temperature).toBe(25);
       expect(fetch).toHaveBeenCalledTimes(2);
   });
@@ -68,9 +56,8 @@ describe('Testes Unitários - App de Clima', () => {
   test('2. Nome de cidade inexistente lança exceção tratada', async () => {
       fetch.mockResolvedValueOnce({
           ok: true,
-          json: async () => ({ results: [] }) // Lista vazia simulando cidade não encontrada
+          json: async () => ({ results: [] })
       });
-
       await expect(buscarClimaTeste('Narnia')).rejects.toThrow('Cidade inexistente');
   });
 
@@ -79,22 +66,12 @@ describe('Testes Unitários - App de Clima', () => {
   });
 
   test('4. Falha da API gera resposta adequada (timeout ou erro)', async () => {
-      fetch.mockResolvedValueOnce({
-          ok: false,
-          status: 500
-      });
-
+      fetch.mockResolvedValueOnce({ ok: false, status: 500 });
       await expect(buscarClimaTeste('Rio de Janeiro')).rejects.toThrow('Falha na API');
   });
 
-  // --- 3.7 CASOS EXTREMOS ---
-
   test('5. Excesso de requisições deve ser bloqueado', async () => {
-      fetch.mockResolvedValueOnce({
-          ok: false,
-          status: 429 // HTTP 429: Too Many Requests
-      });
-
+      fetch.mockResolvedValueOnce({ ok: false, status: 429 });
       await expect(buscarClimaTeste('Curitiba')).rejects.toThrow('Excesso de requisições');
   });
 
@@ -103,21 +80,15 @@ describe('Testes Unitários - App de Clima', () => {
           ok: true,
           json: async () => ({ results: [{ latitude: -23.55, longitude: -46.63 }] })
       });
-      fetch.mockResolvedValueOnce({
-          ok: false,
-          status: 408 // HTTP 408: Request Timeout
-      });
-
+      fetch.mockResolvedValueOnce({ ok: false, status: 408 });
       await expect(buscarClimaTeste('Fortaleza')).rejects.toThrow('Timeout na conexão');
   });
 
   test('7. API mudou e quebrou o formato', async () => {
       fetch.mockResolvedValueOnce({
           ok: true,
-          json: async () => ({ formato_invalido: true }) // Simula um JSON que não tem a chave "results"
+          json: async () => ({ formato_invalido: true })
       });
-
       await expect(buscarClimaTeste('Belo Horizonte')).rejects.toThrow('Formato JSON inesperado');
   });
-
 });
