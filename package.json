@@ -1,0 +1,24 @@
+{
+  "name": "projeto_clima",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "jest"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mwendellsmce/projeto_clima.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/mwendellsmce/projeto_clima/issues"
+  },
+  "homepage": "https://github.com/mwendellsmce/projeto_clima#readme",
+  "devDependencies": {
+    "jest": "^30.3.0"
+  }
+}
