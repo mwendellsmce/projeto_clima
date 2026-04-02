@@ -340,3 +340,14 @@ body.night-mode .forecast-item {
 .legal-alerts a:hover {
   text-decoration: underline;
 }
+
+/* Correção do contraste no autocomplete (Hover) */
+.suggestions-list li:hover {
+  background-color: #e2e8f0; 
+  color: #0f172a;
+}
+
+body.night-mode .suggestions-list li:hover {
+  background-color: #334155; /* Fundo escuro adequado para o modo noturno */
+  color: #f8fafc; /* Texto claro garantindo a leitura */
+}
