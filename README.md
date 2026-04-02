@@ -1,6 +1,6 @@
 # 🌤️ Projeto Clima
 
-Uma aplicação web leve e responsiva para consulta de previsão do tempo, construída estritamente com HTML, CSS e JavaScript puro (Vanilla JS). O projeto consome dados gratuitos da API Open-Meteo, oferecendo previsões meteorológicas estendidas.
+Uma aplicação web leve e responsiva para consulta de previsão do tempo, construída estritamente com HTML, CSS e JavaScript puro. O projeto consome dados gratuitos da API Open-Meteo, oferecendo previsões meteorológicas estendidas.
 
 ## 🚀 Funcionalidades
 
