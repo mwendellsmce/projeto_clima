@@ -198,3 +198,123 @@ body.night-mode {
   --error-bg: #7f1d1d;
   --error-text: #fca5a5;
 }
+
+/* Estilização do Resultado Avançado */
+.current-weather-box {
+  background-color: #e0f2fe; /* Fundo azulado do destaque */
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+body.night-mode .current-weather-box {
+  background-color: #1e293b;
+}
+
+.temperature-display {
+  display: flex;
+  align-items: baseline;
+}
+
+.temp-current {
+  font-size: 3.5rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.temp-min-max {
+  font-size: 1.5rem;
+  color: var(--text-secondary);
+  margin-left: 5px;
+  font-weight: 500;
+}
+
+.forecast-section {
+  border-top: 1px solid #e2e8f0;
+  padding-top: 20px;
+  margin-top: 20px;
+  margin-bottom: 20px;
+}
+
+body.night-mode .forecast-section {
+  border-top-color: #334155;
+}
+
+.forecast-title {
+  font-size: 1rem;
+  color: var(--btn-bg);
+  margin-bottom: 15px;
+  font-weight: 600;
+}
+
+.forecast-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px dashed #e2e8f0;
+}
+
+body.night-mode .forecast-item {
+  border-bottom-color: #334155;
+}
+
+.forecast-item:last-child {
+  border-bottom: none;
+}
+
+.forecast-day-info {
+  text-align: left;
+  flex: 1;
+}
+
+.forecast-day-name {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.forecast-day-date {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+.forecast-weather-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.forecast-weather-info i {
+  font-size: 1.5rem;
+  color: var(--btn-bg);
+  margin-bottom: 3px;
+}
+
+.forecast-weather-desc {
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+.forecast-temps {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.temp-up {
+  color: #ef4444; /* Vermelho para máxima */
+}
+
+.temp-down {
+  color: #3b82f6; /* Azul para mínima */
+}
