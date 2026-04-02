@@ -1,32 +1,34 @@
 # 🌤️ Projeto Clima
 
-Uma aplicação web leve e responsiva para consulta de previsão do tempo em tempo real, construída estritamente com HTML, CSS e JavaScript puro (Vanilla JS), sem a utilização de frameworks. O projeto consome os dados fornecidos gratuitamente pela API da Open-Meteo.
+Uma aplicação web leve e responsiva para consulta de previsão do tempo, construída estritamente com HTML, CSS e JavaScript puro (Vanilla JS). O projeto consome dados gratuitos da API Open-Meteo, oferecendo previsões meteorológicas estendidas.
 
 ## 🚀 Funcionalidades
 
-* **Busca Dinâmica (Autocomplete):** Sugere cidades em tempo real enquanto o usuário digita, utilizando *debounce* para otimização de requisições de rede.
-* **Geolocalização Integrada:** Converte nomes de cidades em coordenadas geográficas automaticamente via Geocoding API.
-* **Modo Noturno Inteligente:** A interface altera automaticamente para cores escuras ou claras com base no horário do sistema local e na condição climática (dia/noite) da cidade pesquisada.
-* **Ícones de Clima:** Utilização da biblioteca *Weather Icons* para representação visual precisa das condições meteorológicas (WMO Codes).
-* **Tratamento de Exceções:** Feedback visual claro para o usuário em caso de cidades não encontradas, falhas na rede ou indisponibilidade da API.
+* **Previsão Estendida (5 dias):** Exibe as condições climáticas atuais e a previsão detalhada para os próximos dias, incluindo temperaturas máximas e mínimas.
+* **Busca Dinâmica (Autocomplete):** Sugere cidades em tempo real com técnica de *debounce* para otimização de requisições de rede.
+* **Geolocalização Integrada:** Conversão nativa de cidades em coordenadas via Geocoding API.
+* **Modo Noturno Inteligente:** Adaptação da paleta de cores baseada no horário local do sistema e na condição climática real (dia/noite) do local pesquisado.
+* **Segurança e Privacidade:** Operação *stateless* sem coleta de dados do usuário e implementação de Content Security Policy (CSP).
 
 ## 🛠️ Tecnologias Utilizadas
 
 * **Front-end:** HTML5, CSS3, JavaScript (ES6+).
-* **Back-end / Dados:** Open-Meteo API (Geocoding & Forecast).
+* **Back-end / Dados:** Open-Meteo API.
 * **Testes Automatizados:** Jest.
 
 ## ⚙️ Como Executar o Projeto
 
-1. Clone este repositório para sua máquina local.
-2. Abra a pasta raiz do projeto no seu editor de código preferido (ex: VS Code).
-3. Utilize a extensão **Live Server** para abrir o arquivo `index.html` e visualizar a aplicação no navegador.
+1. Clone o repositório.
+2. Abra a pasta raiz e inicie o `index.html` através da extensão Live Server no VS Code.
 
-## 🧪 Executando os Testes
+## 🧪 Executando os Testes Unitários
 
-O projeto possui uma suíte de testes unitários para validar a lógica de integração com a API, tratando cenários de sucesso, erro de validação e *timeouts*.
-
-1. Certifique-se de ter o [Node.js](https://nodejs.org/) instalado.
-2. No terminal, instale as dependências executando:
+1. Instale as dependências via Node.js:
    ```bash
    npm install
+2. Execute a suíte de testes (Jest):
+npm test
+
+## ⚖️ Licença e Conformidade
+
+Este projeto está licenciado sob a Licença MIT. Detalhes de terceiros, fontes e APIs estão devidamente documentados no arquivo notice.md.

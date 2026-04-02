@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://geocoding-api.open-meteo.com https://api.open-meteo.com;">
+  
   <title>Previsão do Tempo</title>
   <link rel="stylesheet" href="./assets/css/style.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/weather-icons/2.0.12/css/weather-icons.min.css">
@@ -28,7 +30,6 @@
       </div>
 
       <div id="weather-result" class="result-container hidden">
-        
         <div class="current-weather-box">
           <div class="weather-icon-container">
             <i id="weather-icon" class="wi"></i>
@@ -45,8 +46,7 @@
 
         <div class="forecast-section">
           <h3 class="forecast-title">Próximos Dias</h3>
-          <div id="forecast-list" class="forecast-list">
-            </div>
+          <div id="forecast-list" class="forecast-list"></div>
         </div>
 
         <button id="home-btn" class="home-icon" aria-label="Voltar para a busca">
@@ -56,8 +56,12 @@
           </svg>
         </button>
       </div>
-
     </div>
+
+    <footer class="legal-alerts">
+      <p>🔒 Esta aplicação não coleta, armazena ou compartilha dados pessoais. As buscas são processadas em tempo real e não são registradas.</p>
+      <p>📄 Dados meteorológicos fornecidos por <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo.com</a> sob licença CC BY 4.0</p>
+    </footer>
   </main>
 
   <script src="./assets/js/api.js"></script>

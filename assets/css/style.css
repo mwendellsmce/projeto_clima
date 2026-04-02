@@ -318,3 +318,25 @@ body.night-mode .forecast-item {
 .temp-down {
   color: #3b82f6; /* Azul para mínima */
 }
+
+/* Alertas Legais e de Privacidade */
+.legal-alerts {
+  margin-top: 30px;
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  max-width: 400px;
+}
+
+.legal-alerts p {
+  margin-bottom: 8px;
+}
+
+.legal-alerts a {
+  color: var(--btn-bg);
+  text-decoration: none;
+}
+
+.legal-alerts a:hover {
+  text-decoration: underline;
+}
